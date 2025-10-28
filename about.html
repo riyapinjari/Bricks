@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | BrickInsta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+ 
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1f2937; }
+   
+   
+/* ✅ Full Screen Overlay Fix */
+#mobile-menu-overlay {
+  background: rgba(0, 0, 0, 0.50); /* dark glass */
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease-in-out, visibility 0.35s ease-in-out;
+}
+
+/* ✅ When Visible */
+#mobile-menu-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ✅ Menu Card Styling */
+#mobile-menu {
+  background: #ffffff;
+  padding: 22px 30px;
+  border-radius: 22px;
+  width: 85%;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* ✅ Menu Links */
+#mobile-menu a {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  color: #065f46;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid #e1e1e1;
+  transition: 0.25s;
+}
+
+#mobile-menu a:hover {
+  color: #10b981;
+}
+
+#mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+/* ✅ Call Button - Standout Look */
+#mobile-menu a.bg-white {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border-radius: 30px;
+  margin-top: 10px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+}
+
+#mobile-menu a.bg-white:hover {
+  background: #059669 !important;
+}
+
+
+
+    .logo-brick { color: #1a3861; }
+    .logo-insta { color: #8dc63f; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="py-5 px-4 sm:px-8 flex justify-between items-center border-b border-gray-200 sticky top-0 bg-white bg-opacity-80 backdrop-blur-lg z-50">
+
+ 
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu-overlay" class="fixed inset-0 z-50 ...">
+  <div id="mobile-menu" class="flex flex-col items-center space-y-6 text-white text-lg font-semibold">
+    <a href="index.html#home" class="hover:underline">Home</a>
+    <a href="about.html" class="hover:underline">About Us</a>
+    <a href="#projects" class="hover:underline">Projects</a>
+    <a href="index.html#contact" class="nav-link hover:text-emerald-500" onclick="window.location.href='contact.html'; return false;">Contact</a>
+    <a href="tel:+918080649421" class="bg-white text-emerald-600 px-6 py-2 rounded-full shadow-md hover:bg-gray-100 transition">Call Now</a>
+  </div>
+</div>
+<!-- web -->
+    <a href="index.html#home" class="flex items-center gap-3">
+      <img src="images/logo.png" alt="BrickInsta Logo" class="h-10" />
+      <h1 class="text-2xl font-extrabold tracking-tight">
+        <span class="logo-brick">Brick</span><span class="logo-insta">Insta</span>
+      </h1>
+    </a>
+    <nav class="hidden md:flex items-center space-x-6 text-gray-600 font-medium">
+      <a href="index.html#home" class="nav-link hover:text-emerald-500">Home</a>
+      <a href="about.html" class="nav-link text-emerald-500 font-semibold">About Us</a>
+      <a href="projects.html" class="nav-link hover:text-emerald-500">Projects</a>
+      <a href="index.html#contact" class="nav-link hover:text-emerald-500" onclick="window.location.href='contact.html'; return false;">Contact</a>
+      <a href="tel:+918080649421" class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-green-500 text-white text-sm font-semibold px-5 py-2 rounded-full shadow-md hover:from-emerald-600 hover:to-green-600 hover:scale-105 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.43 2.43z"/>
+        </svg>
+          Call Now
+      </a>
+   
+          
+    </nav>
+    <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-gray-900">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+      </svg>
+    </button>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="relative w-screen h-[80vh] overflow-hidden">
+    <img src="images/city-skyline.jpg" alt="About Us Background"
+         class="absolute top-0 left-0 w-full h-full object-cover filter blur-md brightness-90 z-0" />
+    <div class="relative z-10 flex items-center justify-center h-full px-4 text-center">
+      <h1 class="text-5xl font-extrabold text-white drop-shadow-lg">About Us</h1>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="py-20 px-6 bg-slate-50">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      
+      <!-- Image with original zoom-in animation -->
+      <div data-aos="zoom-in">
+        <img src="images/about-card.jpg" alt="BrickInsta Promo"
+             class="w-full rounded-xl shadow-xl border border-gray-200">
+      </div>
+  
+      <!-- Text with original fade-up animation and justified alignment -->
+      <div data-aos="fade-up">
+        <h3 class="text-4xl font-bold mb-6 text-teal-600">Who We Are?</h3>
+        <p class="text-lg text-slate-700 leading-relaxed text-justify">
+          BrickInsta AAC Block, established in 2020, is a certified manufacturer based in Western Maharashtra.
+          AAC blocks have revolutionized the construction industry by offering lightweight, durable, and eco-friendly solutions.
+          Our mission is to empower both rural and urban communities across India by making dream projects achievable and sustainable.
+        </p>
+      </div>
+  
+    </div>
+  </section>
+
+
+<!-- Section 4: Why to Choose InstaBrick AAC Block -->
+
+<section id="why-to-choose" class="py-20 px-6 mb-6 ">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-5xl font-extrabold text-teal-600 mb-12 drop-shadow-lg" data-aos="fade-up" data-aos-delay="50">
+      Why to Choose BrickInsta AAC Block?
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-10">
+      <!-- Item 1 -->
+      <div data-aos="fade-up" data-aos-delay="50">
+        <img src="images/structural saving.png" alt="Structural Savings"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          STRUCTURAL SAVINGS
+        </h4>
+      </div>
+
+      <!-- Item 2 -->
+      <div data-aos="fade-up" data-aos-delay="75">
+        <img src="images/earthquake.jpg" alt="Earthquake Resistant"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          EARTHQUAKE RESISTANT
+        </h4>
+      </div>
+
+      <!-- Item 3 -->
+      <div data-aos="fade-up" data-aos-delay="100">
+        <img src="images/contruction.jpg" alt="Faster Construction"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          FASTER CONSTRUCTION
+        </h4>
+      </div>
+
+      <!-- Item 4 -->
+      <div data-aos="fade-up" data-aos-delay="125">
+        <img src="images/muscle.jpg" alt="High Strength"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          HIGH STRENGTH
+        </h4>
+      </div>
+
+      <!-- Item 5 -->
+      <div data-aos="fade-up" data-aos-delay="150">
+        <img src="images/no-fire.jpg" alt="Fire Resistant"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          FIRE RESISTANT
+        </h4>
+      </div>
+
+      <!-- Item 6 -->
+      <div data-aos="fade-up" data-aos-delay="175">
+        <img src="images/soundproofing.jpg" alt="High Acoustic Insulation"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          HIGH ACOUSTIC INSULATION
+        </h4>
+      </div>
+
+      <!-- Item 7 -->
+      <div data-aos="fade-up" data-aos-delay="200">
+        <img src="images/resilience.jpg" alt="Higher Flexibility"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          HIGHER FLEXIBILITY
+        </h4>
+      </div>
+
+      <!-- Item 8 -->
+      <div data-aos="fade-up" data-aos-delay="225">
+        <img src="images/pest-control.jpg" alt="Pest Resistant"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          PEST RESISTANT
+        </h4>
+      </div>
+
+      <!-- Item 9 -->
+      <div data-aos="fade-up" data-aos-delay="250">
+        <img src="images/save-energy.jpg" alt="Green Building"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          GREEN BUILDING
+        </h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+<!-- footer -->
+  <footer class="bg-slate-100 text-gray-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left items-start">
+  
+      <!-- Part 1: Logo + Description + Social Icons -->
+      <div class="pl-20">
+        <div class="w-[150px] h-[50px] mb-3">
+          <img src="images/brickinsta-logo.png" alt="BrickInsta Logo" class="w-full h-full object-contain">
+        </div>
+        <p class="text-sm text-gray-600 leading-snug text-justify">
+          BrickInsta AAC Block, established in 2020, is a certified manufacturer based in Western Maharashtra.
+        </p>
+        <div class="flex justify-start gap-4 mt-4">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/brickinsta_aac_blocks" target="_blank" aria-label="Instagram">
+            <img src="images/instagram.jpeg" alt="Instagram" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+          </a>
+          
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/profile.php?id=100089168057799&mibextid=ZbWKwL" target="_blank" aria-label="Facebook">
+            <img src="images/facebook.png" alt="Facebook" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+          </a>
+          
+          <!-- WhatsApp -->
+          <a href="https://wa.me/918668646241" target="_blank" aria-label="WhatsApp">
+            <img src="images/whatsapp.jpeg" alt="WhatsApp" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+          </a>
+          
+        </div>
+      </div>
+  
+      <!-- Part 2: Quick Links -->
+      <div class="pl-20">
+        <h4 class="text-lg font-semibold mb-2">Quick Links</h4>
+        <ul class="space-y-2 text-gray-600 text-sm">
+          <li><a href="index.html#home" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Home</a></li>
+          <li><a href="about.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">About Us</a></li>
+          <li><a href="projects.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Projects</a></li>
+          <li><a href="contact.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Contact Us</a></li>
+        </ul>
+      </div>
+  
+      <!-- Part 3: Office Address -->
+      <div class="pl-20">
+        <h4 class="text-lg font-semibold mb-2">Contact Info</h4>
+        <p class="text-gray-600 text-sm mb-2">BrickInsta Pvt. Ltd.</p>
+        <p class="text-gray-600 text-sm">Plot No. 12, Industrial Estate, Sangli, Maharashtra – 416416</p>
+        <p class="text-gray-600 text-sm mt-2">📞 +91-8668646241</p>
+        <p class="text-gray-600 text-sm">📧 info@brickinsta.com</p>
+      </div>
+  
+      <!-- Part 4: Certification Logos -->
+      <div class="pl-20">
+        <h4 class="text-lg font-semibold mb-2">Our Certification</h4>
+        <div class="flex justify-start items-center gap-4 mt-2">
+          <img src="images/isi.png" alt="ISI Approved" class="w-8 h-8 object-contain inline-block align-middle">
+          <img src="images/iso.png" alt="ISO Certified" class="w-8 h-8 object-contain inline-block align-middle">
+        </div>
+      </div>
+    </div>
+
+
+  </footer>
+   <!-- Bottom Line -->
+  <div class="w-full bg-slate-200 py-4">
+    <p class="text-center text-sm text-gray-600">
+      &copy; 2025 BrickInsta AAC Block Manufacturer. All Rights Reserved.
+    </p>
+  </div>  
+
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init();
+const menuBtn = document.getElementById('mobile-menu-button');
+const overlay = document.getElementById('mobile-menu-overlay');
+
+menuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  overlay.classList.toggle('show');
+});
+
+// Close if clicking outside menu
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) { 
+    overlay.classList.remove('show');
+  }
+});
+
+// Close on link click
+document.querySelectorAll('#mobile-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    overlay.classList.remove('show');
+  });
+});
+
+  </script>
+  
+  
+</body>
+</html>

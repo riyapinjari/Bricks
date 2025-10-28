@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrickInsta | AAC Block Manufacturer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+    .nav-link.active {
+      color: #10b981;
+      font-weight: 700;
+    }
+    .card-hover-effect {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover-effect:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+    }
+    .hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 300px;
+  overflow: hidden; /* ✅ prevents cut-off scroll */
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 1;
+}
+
+/* Responsive Fix ✅ */
+@media (max-width: 768px) {
+  .hero-slider {
+    height: 60vh; /* keeps hero feel */
+    min-height: 260px;
+  }
+  
+  .slide {
+    background-size: cover; /* ✅ fill width */
+    background-position: top center; /* ✅ show important part */
+    background-repeat: no-repeat;
+  }
+}
+
+/* Active Slide */
+.slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+    .table-custom {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .table-custom th, .table-custom td {
+      border: 1px solid #d1d5db;
+      padding: 12px;
+      text-align: left;
+    }
+    .table-custom th {
+      background-color: #f3f4f6;
+    }
+    .table-custom tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+    .project-slider {
+      position: relative;
+      max-width: 800px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .project-slides {
+      display: flex;
+    }
+    .project-slide {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+    section {
+      padding-top: 84px;
+      margin-top: -84px;
+    }
+
+/* ✅ Full Screen Overlay Fix */
+#mobile-menu-overlay {
+  background: rgba(0, 0, 0, 0.50); /* dark glass */
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease-in-out, visibility 0.35s ease-in-out;
+}
+
+/* ✅ When Visible */
+#mobile-menu-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ✅ Menu Card Styling */
+#mobile-menu {
+  background: #ffffff;
+  padding: 22px 30px;
+  border-radius: 22px;
+  width: 85%;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* ✅ Menu Links */
+#mobile-menu a {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  color: #065f46;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid #e1e1e1;
+  transition: 0.25s;
+}
+
+#mobile-menu a:hover {
+  color: #10b981;
+}
+
+#mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+/* ✅ Call Button - Standout Look */
+#mobile-menu a.bg-white {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border-radius: 30px;
+  margin-top: 10px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+}
+
+#mobile-menu a.bg-white:hover {
+  background: #059669 !important;
+}
+
+
+
+    .logo-brick { color: #1a3861; }
+    .logo-insta { color: #8dc63f; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="py-5 px-4 sm:px-8 flex justify-between items-center border-b border-gray-200 sticky top-0 bg-white bg-opacity-80 backdrop-blur-lg z-50">
+    
+  
+<!-- Full-Screen Mobile Menu -->
+<div id="mobile-menu-overlay" class="fixed inset-0 z-50 ...">
+  <div id="mobile-menu" class="flex flex-col items-center space-y-6 text-white text-lg font-semibold">
+    <a href="index.html#home" class="hover:underline">Home</a>
+    <a href="about.html" class="hover:underline">About Us</a>
+    <a href="#projects" class="hover:underline">Projects</a>
+    <a href="index.html#contact" class="nav-link hover:text-emerald-500" onclick="window.location.href='contact.html'; return false;">Contact</a>
+    <a href="tel:+918080649421" class="bg-white text-emerald-600 px-6 py-2 rounded-full shadow-md hover:bg-gray-100 transition">Call Now</a>
+  </div>
+</div>
+
+<!-- web -->
+    
+    <a href="index.html#home" class="flex items-center gap-3">
+      <img src="images/logo.png" alt="BrickInsta Logo" class="h-10" />
+      <h1 class="text-2xl font-extrabold tracking-tight">
+        <span class="logo-brick">Brick</span><span class="logo-insta">Insta</span>
+      </h1>
+    </a>
+    <nav class="hidden md:flex items-center space-x-6 text-gray-600 font-medium">
+      <a href="index.html#home" class="nav-link hover:text-emerald-500">Home</a>
+      <a href="about.html" class="nav-link hover:text-emerald-500">About Us</a>
+      <a href="#projects" class="nav-link hover:text-emerald-500">Projects</a>
+      <a href="index.html#contact" class="nav-link hover:text-emerald-500" onclick="window.location.href='contact.html'; return false;">Contact</a>
+      <a href="tel:+918080649421" class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-green-500 text-white text-sm font-semibold px-5 py-2 rounded-full shadow-md hover:from-emerald-600 hover:to-green-600 hover:scale-105 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.43 2.43z"/>
+        </svg>
+          Call Now
+      </a>
+    </nav>
+    <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-gray-900">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+      </svg>
+    </button>
+  </header>
+
+ 
+ 
+
+  <!-- AOS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: false,
+      mirror: true
+    });
+</script>
+<script>
+  const menuBtn = document.getElementById('mobile-menu-button');
+const overlay = document.getElementById('mobile-menu-overlay');
+
+menuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  overlay.classList.toggle('show');
+});
+
+// Close if clicking outside menu
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) { 
+    overlay.classList.remove('show');
+  }
+});
+
+// Close on link click
+document.querySelectorAll('#mobile-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    overlay.classList.remove('show');
+  });
+});
+
+</script>
+  
+</body>
+</html>
+
+    
+
+<body>
+        <!-- <div id="mobile-menu" class="hidden md:hidden bg-white bg-opacity-95 fixed top-0 left-0 w-full h-full z-40">
+            <div class="flex justify-end p-5">
+                 <button id="close-mobile-menu" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </div> -->
+
+        <main>
+            <!-- Home Section -->
+            <section id="home">
+                <div class="hero-slider">
+                  <div class="slide active" style="background-image: url('images/slider-construction.jpg');"></div>
+                  <div class="slide" style="background-image: url('images/feature-faster-construction.jpg');"></div>
+                  <div class="slide" style="background-image: url('images/product-sustainable.jpg');"></div>
+                  <div class="slide" style="background-image: url('images/product-resistant.jpg');"></div>
+                </div>
+            </section>
+
+          <!-- Spacer to prevent merging -->
+            <div class="h-8 bg-transparent"></div>
+
+           
+
+<!-- About Us Section -->
+<section class="py-20 px-6 bg-slate-50">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    
+    <!-- Image with original zoom-in animation -->
+    <div data-aos="zoom-in">
+      <img src="images/about-card.jpg" alt="BrickInsta Promo"
+           class="w-full rounded-xl shadow-xl border border-gray-200">
+    </div>
+
+    <!-- Text with original fade-up animation and justified alignment -->
+    <div data-aos="fade-up">
+      <h3 class="text-4xl font-bold mb-6 text-teal-600">Who We Are?</h3>
+      <p class="text-lg text-slate-700 leading-relaxed text-justify">
+        BrickInsta AAC Block, established in 2020, is a certified manufacturer based in Western Maharashtra.
+        AAC blocks have revolutionized the construction industry by offering lightweight, durable, and eco-friendly solutions.
+        Our mission is to empower both rural and urban communities across India by making dream projects achievable and sustainable.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Spacer to prevent merging -->
+<div class="h-8 bg-transparent"></div>
+
+
+<!-- Our Project Section -->
+<section id="projects" class="py-20 px-6 mb-6">
+    <div class="max-w-7xl mx-auto text-center">
+      
+<!-- Section Heading -->
+
+<div class="mb-12 text-center relative z-10">
+    <h2 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-700/80 to-teal-500/80 drop-shadow-lg" data-aos="fade-up">
+      Our Projects
+    </h2>
+    <p class="mt-4 text-lg font-medium text-slate-600/90 drop-shadow-md max-w-3xl mx-auto px-4" data-aos="fade-up" data-aos-delay="100">
+      Discover how BrickInsta is reshaping construction with speed, safety, and sustainability — one project at a time.
+    </p>
+  </div>
+  
+  
+  
+      <!-- Mini Gallery -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        
+
+
+<!-- Card 1 -->
+ <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="100">
+  <img src="images/SP-sangli.jpg" alt="Thermally Insulated Blocks" class="w-full h-52 object-cover">
+  <div class="p-6 text-center">
+    <h4 class="text-xl font-bold mb-3 text-emerald-600">SP Office Sangli</h4>
+    <!-- <p class="text-gray-700">Superior safety and performance against fire, noise, and earthquakes.</p> -->
+  </div>
+</div>
+  
+  
+        <!-- Card 2 -->
+        <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="100">
+          <img src="images/deccan krishna.jpg" alt="Thermally Insulated Blocks" class="w-full h-52 object-cover">
+          <div class="p-6 text-center">
+            <h4 class="text-xl font-bold mb-3 text-emerald-600">Deccan Krishna Sangli</h4>
+            <!-- <p class="text-gray-700">Superior safety and performance against fire, noise, and earthquakes.</p> -->
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="200">
+          <img src="images/rajlaxmi mall.jpg" alt="Light & Strong" class="w-full h-52 object-cover">
+          <div class="p-6 text-center">
+            <h4 class="text-xl font-bold mb-3 text-emerald-600">Rajlaxmi Mall Sangli</h4>
+            <!-- <p class="text-gray-700">30% faster build time with lightweight blocks and precision sizing.</p> -->
+          </div>
+        </div>
+      </div>
+  
+<!-- View All Button -->
+
+<div class="mt-10 text-center" data-aos="fade-up" data-aos-delay="300">
+    <a href="projects.html"
+       class="group inline-flex items-center gap-2 text-xl font-bold text-emerald-700 hover:text-emerald-900 transition duration-300 cursor-pointer hover:scale-110 hover:drop-shadow-md">
+      View All Projects
+      <span class="relative inline-block transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 opacity-80">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-700 group-hover:text-emerald-900 transition duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </span>
+    </a>
+  </div>
+    </div>
+  </section>
+  
+  
+<!-- Section 4: Why to Choose InstaBrick AAC Block -->
+
+<section id="why-to-choose" class="py-20 px-6 mb-6 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-5xl font-extrabold text-teal-600 mb-12 drop-shadow-lg" data-aos="fade-up" data-aos-delay="50">
+      Why to Choose BrickInsta AAC Block?
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-10">
+      <!-- Item 1 -->
+      <div data-aos="fade-up" data-aos-delay="50">
+        <img src="images/structural saving.png" alt="Structural Savings"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          STRUCTURAL SAVINGS
+        </h4>
+      </div>
+
+      <!-- Item 2 -->
+      <div data-aos="fade-up" data-aos-delay="75">
+        <img src="images/earthquake.jpg" alt="Earthquake Resistant"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          EARTHQUAKE RESISTANT
+        </h4>
+      </div>
+
+      <!-- Item 3 -->
+      <div data-aos="fade-up" data-aos-delay="100">
+        <img src="images/contruction.jpg" alt="Faster Construction"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          FASTER CONSTRUCTION
+        </h4>
+      </div>
+
+      <!-- Item 4 -->
+      <div data-aos="fade-up" data-aos-delay="125">
+        <img src="images/muscle.jpg" alt="High Strength"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          HIGH STRENGTH
+        </h4>
+      </div>
+
+      <!-- Item 5 -->
+      <div data-aos="fade-up" data-aos-delay="150">
+        <img src="images/no-fire.jpg" alt="Fire Resistant"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          FIRE RESISTANT
+        </h4>
+      </div>
+
+      <!-- Item 6 -->
+      <div data-aos="fade-up" data-aos-delay="175">
+        <img src="images/soundproofing.jpg" alt="High Acoustic Insulation"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          HIGH ACOUSTIC INSULATION
+        </h4>
+      </div>
+
+      <!-- Item 7 -->
+      <div data-aos="fade-up" data-aos-delay="200">
+        <img src="images/resilience.jpg" alt="Higher Flexibility"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          HIGHER FLEXIBILITY
+        </h4>
+      </div>
+
+      <!-- Item 8 -->
+      <div data-aos="fade-up" data-aos-delay="225">
+        <img src="images/pest-control.jpg" alt="Pest Resistant"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          PEST RESISTANT
+        </h4>
+      </div>
+
+      <!-- Item 9 -->
+      <div data-aos="fade-up" data-aos-delay="250">
+        <img src="images/save-energy.jpg" alt="Green Building"
+             class="mx-auto h-16 w-16 mb-4 transition-transform duration-300 hover:scale-110">         
+        <h4 class="text-base md:text-lg font-semibold tracking-wide text-emerald-600 uppercase mt-2">
+          GREEN BUILDING
+        </h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  
+  
+
+<!-- Spacer -->
+<!-- <div class="h-8 bg-transparent"></div> -->
+
+
+            <!-- Technical Specifications Section -->
+            <!-- <section class="py-16 bg-white">
+              <div class="max-w-7xl mx-auto px-4"> -->
+                <!-- Section Title -->
+  
+              <!-- Technical Specifications Section -->
+              <section id="technical-specifications" class="py-20 px-6">
+                <h2 class="text-4xl font-extrabold text-center text-teal-600 mb-12 drop-shadow-lg" data-aos="fade-up">
+                  Technical Specification
+                </h2>
+              
+                <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10">
+                  
+                  <!-- Technical Specification Table -->
+                  <div class="overflow-x-auto" data-aos="fade-up" data-aos-delay="100">
+                    <table class="table-custom">
+                      <thead>
+                        <tr><th colspan="2" class="text-lg text-emerald-500">Technical Specification</th></tr>
+                        <tr><th>Parameter</th><th>Value</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Density (Oven Dry)</td><td>550–650 kg/m²</td></tr>
+                        <tr><td>Compressive Strength</td><td>4 N/mm²</td></tr>
+                        <tr><td>Modulus of Elasticity</td><td>2040 N/mm²</td></tr>
+                        <tr><td>Coefficient of Thermal Expansion</td><td>8×10⁻⁶ K</td></tr>
+                        <tr><td>Water Absorption</td><td>8%</td></tr>
+                        <tr><td>Thermal Conductivity (k value)</td><td>0.16 W/(m·K)</td></tr>
+                        <tr><td>Drying Shrinkage</td><td>0.04%</td></tr>
+                        <tr><td>Fire Resistance</td><td>4 Hrs (for 150 mm wall)</td></tr>
+                        <tr><td>Sound Transmission Class Rating</td><td>43 dB (for 100 mm wall)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+              
+                  <!-- Product Specification Table -->
+                  <div class="overflow-x-auto" data-aos="fade-up" data-aos-delay="200">
+                    <table class="table-custom">
+                      <thead>
+                        <tr><th colspan="3" class="text-lg text-emerald-500">Product Specifications</th></tr>
+                        <tr><th>Parameter</th><th>Unit</th><th>Capacity</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Length</td><td>mm</td><td>600</td></tr>
+                        <tr><td>Height</td><td>mm</td><td>200</td></tr>
+                        <tr><td>Thickness</td><td>mm</td><td>75, 100, 125, 150, 200, 225, 230</td></tr>
+                        <tr><td>Compression Strength</td><td>N/mm²</td><td>>4 (IS 2185 Part III)</td></tr>
+                        <tr><td>Normal Dry Density</td><td>kg/m³</td><td>550–650</td></tr>
+                        <tr><td>Thermal Conductivity</td><td>W/m·K</td><td>0.16</td></tr>
+                        <tr><td>Sound Reduction</td><td>dB</td><td>Up to 42</td></tr>
+                        <tr><td>Fire Resistance</td><td>Hrs</td><td>4</td></tr>
+                        <tr><td>Dry Shrinkage</td><td>%</td><td>0.04</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              
+                <!-- AAC Insta Brick Sizes Table -->
+                <div class="max-w-4xl mx-auto mt-16" data-aos="fade-up" data-aos-delay="300">
+                  <table class="table-custom w-full">
+                    <thead>
+                      <tr><th colspan="3" class="text-lg text-emerald-500">AAC Insta Brick Sizes</th></tr>
+                      <tr><th>Thickness (inches)</th><th>Thickness (mm)</th><th>Dimensions (H × L)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>3"</td><td>75 mm</td><td>8" × 24"</td></tr>
+                      <tr><td>4"</td><td>100 mm</td><td>8" × 24"</td></tr>
+                      <tr><td>5"</td><td>125 mm</td><td>8" × 24"</td></tr>
+                      <tr><td>6"</td><td>150 mm</td><td>8" × 24"</td></tr>
+                      <tr><td>8"</td><td>200 mm</td><td>8" × 24"</td></tr>
+                      <tr><td>9"</td><td>225 mm</td><td>8" × 24"</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              
+<!-- Spacer -->
+<div class="h-8 bg-transparent"></div>
+
+    <!-- Brick Size Section -->
+    <section id="brick-size" class="py-20 bg-gradient-to-b from-slate-50 to-white">
+      <div class="container mx-auto text-center px-4">
+        <h2 class="text-4xl font-extrabold mb-14 text-teal-600 drop-shadow-md" data-aos="fade-up">
+          Brick Sizes Available
+        </h2>
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+    
+          <!-- 3 inch -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 transform hover:scale-[1.03] hover:shadow-xl" data-aos="zoom-in" data-aos-delay="100">
+            <img src="images/brick-size-3.jpg" alt="3 inch AAC Brick" class="w-full h-[200px] object-contain bg-white">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-emerald-700">3 inch AAC Brick</h3>
+            </div>
+          </div>
+    
+          <!-- 4 inch -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 transform hover:scale-[1.03] hover:shadow-xl" data-aos="zoom-in" data-aos-delay="150">
+            <img src="images/4.jpg" alt="4 inch AAC Brick" class="w-full h-[200px] object-contain bg-white">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-emerald-700">4 inch AAC Brick</h3>
+            </div>
+          </div>
+    
+          <!-- 6 inch -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 transform hover:scale-[1.03] hover:shadow-xl" data-aos="zoom-in" data-aos-delay="200">
+            <img src="images/5.jpg" alt="6 inch AAC Brick" class="w-full h-[200px] object-contain bg-white">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-emerald-700">6 inch AAC Brick</h3>
+            </div>
+          </div>
+    
+          <!-- 8 inch -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 transform hover:scale-[1.03] hover:shadow-xl" data-aos="zoom-in" data-aos-delay="250">
+            <img src="images/6.jpg" alt="8 inch AAC Brick" class="w-full h-[200px] object-contain bg-white">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-emerald-700">8 inch AAC Brick</h3>
+            </div>
+          </div>
+    
+          <!-- 9 inch -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 transform hover:scale-[1.03] hover:shadow-xl" data-aos="zoom-in" data-aos-delay="300">
+            <img src="images/8.jpg" alt="9 inch AAC Brick" class="w-full h-[200px] object-contain bg-white">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-emerald-700">9 inch AAC Brick</h3>
+            </div>
+          </div>
+    
+          <!-- 12 inch -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 transform hover:scale-[1.03] hover:shadow-xl" data-aos="zoom-in" data-aos-delay="350">
+            <img src="images/9.jpg" alt="12 inch AAC Brick" class="w-full h-[200px] object-contain bg-white">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-emerald-700">12 inch AAC Brick</h3>
+            </div>
+          </div>
+    
+        </div>
+      </div>
+    </section>
+    
+    
+
+            
+            <!-- Contact Section -->
+            <section id="contact" class="py-24 px-6 bg-white">
+              <div class="max-w-7xl mx-auto">
+                
+                <!-- Section Title -->
+                <h3 class="text-5xl font-extrabold text-center mb-16 text-teal-600" data-aos="fade-up" data-aos-delay="50">
+                  Contact Us
+                </h3>
+            
+                <!-- Grid Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-gray-200 shadow-xl rounded-xl overflow-hidden">
+                  
+                  <!-- Map -->
+                  <div class="w-full h-[300px] lg:h-auto">
+                    <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.379206122837!2d74.75736007517352!3d16.96861788387195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc13b1d8d36a103%3A0x86e088421b00242a!2sBrickinsta%20AAC%20Blocks!5e0!3m2!1sen!2sin!4v1693424158462!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                  
+                  </div>
+            
+                  <!-- Contact Form -->
+                  <div class="p-8">
+                    <h4 class="text-3xl font-bold mb-6 text-emerald-600" data-aos="fade-up" data-aos-delay="100">
+                      Get In Touch
+                    </h4>
+            
+                    <form action="#" method="POST" class="space-y-5" data-aos="fade-up" data-aos-delay="125">
+                      <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" name="name" id="name"
+                               class="mt-1 block w-full bg-gray-100 border-gray-300 rounded-lg py-3 px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      </div>
+                      <div>
+                        <label for="mobile" class="block text-sm font-medium text-gray-700">Mobile</label>
+                        <input type="tel" name="mobile" id="mobile"
+                               class="mt-1 block w-full bg-gray-100 border-gray-300 rounded-lg py-3 px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      </div>
+                      <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" name="email" id="email"
+                               class="mt-1 block w-full bg-gray-100 border-gray-300 rounded-lg py-3 px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      </div>
+                      <div>
+                        <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                        <input type="text" name="city" id="city"
+                               class="mt-1 block w-full bg-gray-100 border-gray-300 rounded-lg py-3 px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      </div>
+                      <div>
+                        <label for="requirement" class="block text-sm font-medium text-gray-700">Your Requirement</label>
+                        <textarea name="requirement" id="requirement" rows="4"
+                                  class="mt-1 block w-full bg-gray-100 border-gray-300 rounded-lg py-3 px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                      </div>
+                      <button type="submit"
+                              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                        Send Message
+                      </button>
+                    </form>
+            
+                    <!-- Contact Info -->
+                    <div class="mt-8 space-y-4 text-lg text-gray-700" data-aos="fade-up" data-aos-delay="150">
+                      <p class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-emerald-500 w-6 mr-3 mt-1"></i>
+                        Gat no 78A, Near Kharsing phata, Miraj-Solapur Highway, Alkud(M) - 416 419
+                      </p>
+                      <p class="flex items-center">
+                        <i class="fas fa-phone-alt text-emerald-500 w-6 mr-3"></i>
+                        Indrajeet Patil: 8668646241
+                      </p>
+                      <p class="flex items-center">
+                        <i class="fas fa-phone-alt text-emerald-500 w-6 mr-3"></i>
+                        Yogesh Savale: 9096055125
+                      </p>
+                      <p class="flex items-center">
+                        <i class="fas fa-envelope text-emerald-500 w-6 mr-3"></i>
+                        brickinstaacblocks@gmail.com
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+
+
+        <!-- footer -->
+        <footer class="bg-slate-100 text-gray-800 py-12 px-6">
+          <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left items-start">
+        
+            <!-- Part 1: Logo + Description + Social Icons -->
+            <div class="pl-20">
+              <div class="w-[150px] h-[50px] mb-3">
+                <img src="images/brickinsta-logo.png" alt="BrickInsta Logo" class="w-full h-full object-contain">
+              </div>
+              <p class="text-sm text-gray-600 leading-snug text-justify">
+                BrickInsta AAC Block, established in 2020, is a certified manufacturer based in Western Maharashtra.
+              </p>
+              <div class="flex justify-start gap-4 mt-4">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/brickinsta_aac_blocks" target="_blank" aria-label="Instagram">
+                  <img src="images/instagram.jpeg" alt="Instagram" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+                </a>
+                
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=100089168057799&mibextid=ZbWKwL" target="_blank" aria-label="Facebook">
+                  <img src="images/facebook.png" alt="Facebook" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+                </a>
+                
+                <!-- WhatsApp -->
+                <a href="https://wa.me/918668646241" target="_blank" aria-label="WhatsApp">
+                  <img src="images/whatsapp.jpeg" alt="WhatsApp" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+                </a>
+                
+              </div>
+            </div>
+        
+            <!-- Part 2: Quick Links -->
+            <div class="pl-20">
+              <h4 class="text-lg font-semibold mb-2">Quick Links</h4>
+              <ul class="space-y-2 text-gray-600 text-sm">
+                <li><a href="index.html#home" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Home</a></li>
+                <li><a href="about.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">About Us</a></li>
+                <li><a href="projects.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Projects</a></li>
+                <li><a href="contact.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Contact Us</a></li>
+              </ul>
+            </div>
+        
+        
+            <!-- Part 3: Office Address -->
+            <div class="pl-20">
+              <h4 class="text-lg font-semibold mb-2">Contact Info</h4>
+              <p class="text-gray-600 text-sm mb-2">BrickInsta Pvt. Ltd.</p>
+              <p class="text-gray-600 text-sm">Plot No. 12, Industrial Estate, Sangli, Maharashtra – 416416</p>
+              <p class="text-gray-600 text-sm mt-2">📞 +91-8668646241</p>
+              <p class="text-gray-600 text-sm">📧 info@brickinsta.com</p>
+            </div>
+        
+            <!-- Part 4: Certification Logos -->
+            <div class="pl-20">
+              <h4 class="text-lg font-semibold mb-2">Our Certification</h4>
+              <div class="flex justify-start items-center gap-4 mt-2">
+                <img src="images/isi.png" alt="ISI Approved" class="w-8 h-8 object-contain inline-block align-middle">
+                <img src="images/iso.png" alt="ISO Certified" class="w-8 h-8 object-contain inline-block align-middle">
+              </div>
+            </div>
+          </div>
+
+        </footer>
+        
+           <!-- Bottom Line -->
+  <div class="w-full bg-slate-200 py-4">
+    <p class="text-center text-sm text-gray-600">
+      &copy; 2025 BrickInsta AAC Block Manufacturer. All Rights Reserved.
+    </p>
+  </div>  
+          
+      
+      
+        
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Animate on Scroll Logic ---
+            const scrollElements = document.querySelectorAll(".animate-on-scroll");
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+            const displayScrollElement = (element) => element.classList.add("is-visible");
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 1.25)) {
+                        displayScrollElement(el);
+                    }
+                });
+            };
+            window.addEventListener("scroll", handleScrollAnimation);
+
+            // --- Mobile Menu Logic ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('#mobile-menu .nav-link');
+
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+            closeMobileMenuButton.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // --- Scrollspy Logic ---
+            const sections = document.querySelectorAll('section[id]');
+            const desktopNavLinks = document.querySelectorAll('header nav .nav-link');
+            
+            const activateNavLink = (id) => {
+                desktopNavLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                });
+            };
+
+            const handleScrollspy = () => {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100; // Offset for header height
+                    if (window.pageYOffset >= sectionTop) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                if (currentSection) {
+                    activateNavLink(currentSection);
+                }
+            };
+            window.addEventListener('scroll', handleScrollspy);
+
+
+            // --- Hero Slider Logic ---
+            const slides = document.querySelectorAll('.hero-slider .slide');
+            let currentSlide = 0;
+            const heroSlideInterval = 5000; 
+
+            function nextHeroSlide() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+            if (slides.length > 0) {
+                 setInterval(nextHeroSlide, heroSlideInterval);
+            }
+
+            // --- Project Slider Logic ---
+            const projectSlidesContainer = document.querySelector('.project-slides');
+            const projectSlides = document.querySelectorAll('.project-slide');
+            
+            if (projectSlides.length > 1) {
+                let currentProjectSlide = 1;
+                const projectSlideInterval = 6000;
+                
+                const firstClone = projectSlides[0].cloneNode(true);
+                const lastClone = projectSlides[projectSlides.length - 1].cloneNode(true);
+
+                projectSlidesContainer.appendChild(firstClone);
+                projectSlidesContainer.insertBefore(lastClone, projectSlides[0]);
+                
+                projectSlidesContainer.style.transform = `translateX(-100%)`;
+
+                const moveToNextProjectSlide = () => {
+                    currentProjectSlide++;
+                    projectSlidesContainer.style.transition = 'transform 0.5s ease-in-out';
+                    projectSlidesContainer.style.transform = `translateX(-${currentProjectSlide * 100}%)`;
+                };
+
+                projectSlidesContainer.addEventListener('transitionend', () => {
+                    if (projectSlides[currentProjectSlide] === undefined) { // At the cloned first slide
+                        projectSlidesContainer.style.transition = 'none';
+                        currentProjectSlide = 1;
+                        projectSlidesContainer.style.transform = `translateX(-${currentProjectSlide * 100}%)`;
+                    }
+                });
+
+                setInterval(moveToNextProjectSlide, projectSlideInterval);
+            }
+            
+            // Initial animation check
+            handleScrollAnimation();
+            handleScrollspy();
+        });
+    </script>
+</body>
+</html>
+

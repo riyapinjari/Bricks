@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | BrickInsta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1f2937;
+    }
+    .logo-brick { color: #1a3861; }
+    .logo-insta { color: #8dc63f; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="py-5 px-4 sm:px-8 flex justify-between items-center border-b border-gray-200 sticky top-0 bg-white bg-opacity-80 backdrop-blur-lg z-50">
+    <a href="index.html#home" class="flex items-center gap-3">
+      <img src="images/logo.png" alt="BrickInsta Logo" class="h-10" />
+      <h1 class="text-2xl font-extrabold tracking-tight">
+        <span class="logo-brick">Brick</span><span class="logo-insta">Insta</span>
+      </h1>
+    </a>
+    <nav class="hidden md:flex items-center space-x-6 text-gray-600 font-medium">
+      <a href="index.html#home" class="nav-link hover:text-emerald-500">Home</a>
+      <a href="about.html" class="nav-link hover:text-emerald-500">About Us</a>
+      <a href="projects.html" class="nav-link text-emerald-500 font-semibold">Projects</a>
+      <a href="index.html#contact" class="nav-link hover:text-emerald-500" onclick="window.location.href='contact.html'; return false;">Contact</a>
+      <a href="tel:+918080649421" class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-green-500 text-white text-sm font-semibold px-5 py-2 rounded-full shadow-md hover:from-emerald-600 hover:to-green-600 hover:scale-105 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.43 2.43z"/>
+        </svg>
+          Call Now
+      </a>     
+    </nav>
+    <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-gray-900">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Hero Image Only -->
+  <section class="relative w-screen h-[80vh] overflow-hidden">
+    <img src="images/city-skyline.jpg" alt="Projects Background"
+         class="absolute top-0 left-0 w-full h-full object-cover filter blur-md brightness-90 z-0" />
+         <div class="relative z-10 flex items-center justify-center h-full px-4 text-center">
+          <h1 class="text-5xl font-extrabold text-white drop-shadow-lg">Our Projects</h1>
+         </div>
+  </section>
+
+<!-- Spacer -->
+<div class="h-16 bg-transparent"></div>
+
+
+<!-- Project Cards Section -->
+<section class="px-6 pb-20">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
+    
+    <!-- Card Template -->
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in">
+      <img src="images/SP-sangli.jpg" alt="SP Office Sangli" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">SP OFFICE SANGLI</h4>
+      </div>
+    </div>
+
+    <!-- Repeat this card with different images and titles -->
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="50">
+      <img src="images/deccan krishna.jpg" alt="SL HighStreet Sangli" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">DECCAN KRISHNA</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="100">
+      <img src="images/rajlaxmi mall.jpg" alt="Rajlaxmi Mall Sangli" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">RAJLAXMI MALL SANGLI</h4>
+      </div>
+    </div>
+
+    <!-- Add 21 more cards below with unique titles and image paths -->
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/bharti vidyapeeth.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">BHARTHI VIDYAPEETH</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/tvs.png" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">TVS PORES SANGLI</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/sanjay godawat.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">SANJAY GHODAWAT OLYMPIAD SCHOOL MIRAJ</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/sl-highstreet-shah.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">SL HIGHSTREET SANGLI</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/Mandangad Court.png" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">MANDANGAD COURT</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/zudio sangli.png" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">ZUDIO SANGLI</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-10.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 10</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-11.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 11</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-12.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 12</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-13.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 13</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-14.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 14</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-15.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 15</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-16.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 16</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-17.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 17</h4>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200" data-aos="zoom-in" data-aos-delay="150">
+      <img src="images/project-18.jpg" alt="Project 4" class="w-full h-[300px] object-cover">
+      <div class="p-8 text-center">
+        <h4 class="text-2xl font-bold mb-3 text-emerald-600">Project 18</h4>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-100 text-gray-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left items-start">
+  
+      <!-- Part 1: Logo + Description + Social Icons -->
+      <div class="pl-20">
+        <div class="w-[150px] h-[50px] mb-3">
+          <img src="images/brickinsta-logo.png" alt="BrickInsta Logo" class="w-full h-full object-contain">
+        </div>
+        <div class="flex justify-start gap-4 mt-4">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/brickinsta_aac_blocks" target="_blank" aria-label="Instagram">
+            <img src="images/instagram.jpeg" alt="Instagram" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+          </a>
+          
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/profile.php?id=100089168057799&mibextid=ZbWKwL" target="_blank" aria-label="Facebook">
+            <img src="images/facebook.png" alt="Facebook" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+          </a>
+          
+          <!-- WhatsApp -->
+          <a href="https://wa.me/918668646241" target="_blank" aria-label="WhatsApp">
+            <img src="images/whatsapp.jpeg" alt="WhatsApp" class="w-6 h-6 object-contain hover:scale-110 transition-transform">
+          </a>
+          
+        </div>
+      </div>
+  
+      <!-- Part 2: Quick Links -->
+      <div class="pl-20">
+        <h4 class="text-lg font-semibold mb-2">Quick Links</h4>
+        <ul class="space-y-2 text-gray-600 text-sm">
+          <li><a href="index.html#home" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Home</a></li>
+          <li><a href="about.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">About Us</a></li>
+          <li><a href="projects.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Projects</a></li>
+          <li><a href="contact.html" class="inline-block underline underline-offset-2 hover:text-emerald-500 transition duration-200">Contact Us</a></li>
+        </ul>
+      </div>
+
+  
+      <!-- Part 3: Office Address -->
+      <div class="pl-20">
+        <h4 class="text-lg font-semibold mb-2">Contact Info</h4>
+        <p class="text-gray-600 text-sm">Gat No.78A,Near Kharsing Phata,Miraj-Solapur Highway,Alkud(M)–416 419</p>
+        <p class="text-gray-600 text-sm mt-2">📞 +91-7972375252</p>
+        <p class="text-gray-600 text-sm">📧brickinstaaacblocks@gmail.com</p>
+      </div>
+  
+      <!-- Part 4: Certification Logos -->
+      <div class="pl-20">
+        <h4 class="text-lg font-semibold mb-2">Our Certification</h4>
+        <div class="flex justify-start items-center gap-4 mt-2">
+          <img src="images/isi.png" alt="ISI Approved" class="w-8 h-8 object-contain inline-block align-middle">
+          <img src="images/iso.png" alt="ISO Certified" class="w-8 h-8 object-contain inline-block align-middle">
+        </div>
+      </div>
+    </div>
+  
+  </footer>
+  
+   <!-- Bottom Line -->
+   <div class="w-full bg-slate-200 py-4">
+    <p class="text-center text-sm text-gray-600">
+      &copy; 2025 BrickInsta AAC Block Manufacturer. All Rights Reserved.
+    </p>
+  </div>  
+
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init();</script>
+</body>
+</html>
