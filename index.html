@@ -25,44 +25,73 @@
       transform: translateY(-5px);
       box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
     }
-    .hero-slider {
+    #home {
+  padding-top: 83px; /* Creates breathing room below navbar */
+}
+
+
+
+/* Hero Slider Container */
+.hero-slider {
   position: relative;
   width: 100%;
-  height: 100vh;
-  min-height: 300px;
-  overflow: hidden; /* ✅ prevents cut-off scroll */
+  height:500px; /* More height */
+  overflow: hidden;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .slide {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background-size: cover;
-  background-position: center;
+  width: 100%;
+  height: 100%;
   opacity: 0;
   transition: opacity 1s ease-in-out;
   z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
 }
 
-/* Responsive Fix ✅ */
-@media (max-width: 768px) {
-  .hero-slider {
-    height: 60vh; /* keeps hero feel */
-    min-height: 260px;
-  }
-  
-  .slide {
-    background-size: cover; /* ✅ fill width */
-    background-position: top center; /* ✅ show important part */
-    background-repeat: no-repeat;
-  }
-}
-
-/* Active Slide */
 .slide.active {
   opacity: 1;
   z-index: 2;
 }
+
+.card {
+  width: 750px; /* Less width */
+  height: 100%;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .hero-slider {
+    height: 420px;
+  }
+
+  .card {
+    width: 260px;
+    height: 100%;
+  }
+}
+
 
     .table-custom {
       width: 100%;
@@ -86,8 +115,8 @@
       overflow: hidden;
       border-radius: 1rem;
       box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    }
-    .project-slides {
+    }.project-slides
+     {
       display: flex;
     }
     .project-slide {
@@ -261,15 +290,45 @@ document.querySelectorAll('#mobile-menu a').forEach(link => {
 
         <main>
             <!-- Home Section -->
-            <section id="home">
-                <div class="hero-slider">
-                  <div class="slide active" style="background-image: url('images/slider-construction.jpg');"></div>
-                  <div class="slide" style="background-image: url('images/feature-faster-construction.jpg');"></div>
-                  <div class="slide" style="background-image: url('images/product-sustainable.jpg');"></div>
-                  <div class="slide" style="background-image: url('images/product-resistant.jpg');"></div>
-                </div>
-            </section>
+            <!-- <section id="home">
+              <div class="hero-slider">
+                <div class="slide active" style="background-image: url('images/slider-construction.jpg');"></div>
+                <div class="slide" style="background-image: url('images/feature-faster-construction.jpg');"></div>
+                <div class="slide" style="background-image: url('images/product-sustainable.jpg');"></div>
+                <div class="slide" style="background-image: url('images/product-resistant.jpg');"></div>
+              </div>
+            </section> -->
 
+            <section id="home" class="bg-white py-12 px-4">
+              <div class="hero-slider relative w-full max-w-7xl mx-auto">
+                <div class="slide active">
+                  <div class="card">
+                    <img src="images/slider-construction1.jpg" alt="Slide 1">
+                  </div>
+                </div>
+                <div class="slide">
+                  <div class="card">
+                    <img src="images/feature-faster-construction1.jpg" alt="Slide 2">
+                  </div>
+                </div>
+                <div class="slide">
+                  <div class="card">
+                    <img src="images/product-sustainable1.jpg" alt="Slide 3">
+                  </div>
+                </div>
+                <div class="slide">
+                  <div class="card">
+                    <img src="images/product-resistant1 (3).jpg" alt="Slide 4">
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            
+            
+            
+
+            
           <!-- Spacer to prevent merging -->
             <div class="h-8 bg-transparent"></div>
 
@@ -798,6 +857,22 @@ document.querySelectorAll('#mobile-menu a').forEach(link => {
             };
             window.addEventListener("scroll", handleScrollAnimation);
 
+        // --- Hero Slider Logic ---
+        const slides = document.querySelectorAll('.hero-slider .slide');
+let currentSlide = 0;
+const heroSlideInterval = 5000;
+
+function nextHeroSlide() {
+  slides[currentSlide].classList.remove('active');
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add('active');
+}
+
+if (slides.length > 0) {
+  setInterval(nextHeroSlide, heroSlideInterval);
+}
+
+
             // --- Mobile Menu Logic ---
             const mobileMenuButton = document.getElementById('mobile-menu-button');
             const closeMobileMenuButton = document.getElementById('close-mobile-menu');
@@ -835,19 +910,7 @@ document.querySelectorAll('#mobile-menu a').forEach(link => {
             window.addEventListener('scroll', handleScrollspy);
 
 
-            // --- Hero Slider Logic ---
-            const slides = document.querySelectorAll('.hero-slider .slide');
-            let currentSlide = 0;
-            const heroSlideInterval = 5000; 
-
-            function nextHeroSlide() {
-                slides[currentSlide].classList.remove('active');
-                currentSlide = (currentSlide + 1) % slides.length;
-                slides[currentSlide].classList.add('active');
-            }
-            if (slides.length > 0) {
-                 setInterval(nextHeroSlide, heroSlideInterval);
-            }
+    
 
             // --- Project Slider Logic ---
             const projectSlidesContainer = document.querySelector('.project-slides');
